@@ -1,0 +1,794 @@
+@import "tailwindcss";
+
+/* ───────── tokens: neutral ground, one lily accent ───────── */
+:root {
+  --paper: #fbfaf7; /* paper: the faintest warmth, grain comes from .paper-grain */
+  --paper-2: #f3f2ee;
+  --ink: #141414;
+  --ink-2: #4a4a4d; /* secondary text: 8.9:1 */
+  --ink-3: #6b6b70; /* tertiary text: 5.3:1 */
+  --ink-4: #a3a3a8; /* decorative only, never body text */
+  --line: #e5e3dd;
+  --leaf: #7a9a55; /* whimsy green, decorative */
+  --leaf-tint: #e6eedb;
+  --blush: #f6bed0; /* whimsy pink, decorative */
+  --lily: #d4447a; /* accent fills, large type */
+  --lily-ink: #b8325f; /* accent text: 5.7:1 */
+  --lily-tint: #fbe9f0;
+  --stem: #4f6b34; /* status / success, sparingly */
+  --stem-tint: #edf2e6;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-line: var(--line);
+  --color-lily: var(--lily);
+  --color-lily-ink: var(--lily-ink);
+  --color-lily-tint: var(--lily-tint);
+  --color-stem: var(--stem);
+  --color-stem-tint: var(--stem-tint);
+  --color-leaf: var(--leaf);
+  --color-leaf-tint: var(--leaf-tint);
+  --color-blush: var(--blush);
+
+  /* legacy names still used by older components → mapped onto the new palette */
+  --color-paper-warm: var(--paper-2);
+  --color-ink-soft: var(--ink-2);
+  --color-ink-faint: var(--ink-3);
+  --color-matcha: var(--stem);
+  --color-matcha-deep: var(--stem);
+  --color-sage: var(--stem-tint);
+  --color-strawberry: var(--lily);
+  --color-strawberry-deep: var(--lily-ink);
+  --color-strawberry-ink: var(--lily-ink);
+
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  --font-serif: var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: var(--font-martian), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--ink-4) transparent;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  /* @theme inline does not emit CSS variables, so plain CSS uses the next/font variables directly */
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-optical-sizing: auto;
+  overflow-x: clip;
+}
+
+/* display setting: tight but above the -0.04em floor */
+.display {
+  font-family: var(--font-bricolage), system-ui, sans-serif;
+  font-weight: 640;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  font-variation-settings: "opsz" 96, "wdth" 100;
+  text-wrap: balance;
+}
+
+.mono-data {
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────── paper ─────────
+   Two layers of SVG turbulence: a fine tooth and a slow mottle. Fixed over everything at
+   low opacity (multiply), so every surface, the 3D canvas included, sits on the same sheet. */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .37 0 0 0 0 .3 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.005' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .49 0 0 0 0 .4 0 0 0 .24 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 220px 220px, 900px 900px;
+}
+
+::selection {
+  background: var(--lily);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--lily);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+/* lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.blink {
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+/* ───────── scroll scenes ─────────
+   .scene = tall track, .scene-stage = sticky viewport inside it.
+   In "the gist" (and reduced motion) every scene flattens to normal flow. */
+.scene {
+  position: relative;
+}
+.scene-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* ───────── "the gist" reading mode ─────────
+   Set on <html> before paint (see GistMode.tsx), so these rules win before React hydrates. */
+/* the gist (and reduced motion) open flat: name, role, tagline and actions in plain type, no ASCII */
+.intro-hero {
+  display: none;
+}
+html[data-gist] #intro,
+#intro.intro-static {
+  height: auto !important;
+}
+html[data-gist] .intro-stage,
+#intro.intro-static .intro-stage {
+  display: none;
+}
+html[data-gist] .intro-hero,
+#intro.intro-static .intro-hero {
+  display: block;
+  padding-top: 8rem;
+}
+html[data-gist] .intro-chrome,
+html[data-gist] [data-story] {
+  display: none !important;
+}
+html[data-gist] .scene {
+  height: auto !important;
+}
+html[data-gist] .scene-stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    height: auto !important;
+  }
+  .scene-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+
+/* chapter headings widen from Bricolage's narrow cut to its normal width as they enter */
+@supports (animation-timeline: view()) {
+  .wdth-in {
+    animation: wdth-in linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+  @keyframes wdth-in {
+    from {
+      font-variation-settings: "opsz" 96, "wdth" 75;
+      letter-spacing: -0.03em;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wdth-in {
+    animation: none;
+  }
+}
+
+/* ───────── résumé: a letter folded in thirds that unfolds ───────── */
+.resume-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100svh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: hidden;
+}
+.resume-dialog::backdrop {
+  background: rgb(24 20 16 / 0.62);
+  transition: background-color 0.4s;
+}
+.resume-stage {
+  perspective: 1800px;
+  perspective-origin: 50% 50%;
+}
+.resume-paper {
+  --w: min(90vw, 600px, calc((100svh - 140px) * 0.7067)); /* A4 */
+  position: relative;
+  width: var(--w);
+  aspect-ratio: 595 / 842;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
+}
+.resume-paper[data-stage="enter"],
+.resume-paper[data-stage="closed"] {
+  opacity: 0;
+  transform: translateY(60px) rotateX(18deg) scale(0.82);
+}
+.resume-paper[data-stage="closing"] {
+  opacity: 0;
+  transform: translateY(40px) scale(0.86);
+  transition-delay: 0.5s, 0.5s;
+}
+.resume-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(100% / 3 + 0.5px);
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.65, 0, 0.25, 1);
+}
+.resume-panel-0 {
+  top: 0;
+  transform-origin: 50% 100%;
+}
+.resume-panel-1 {
+  top: calc(100% / 3);
+}
+.resume-panel-2 {
+  bottom: 0;
+  transform-origin: 50% 0%;
+}
+/* folded: bottom third tucked up behind, top third folded down in front */
+.resume-paper:not([data-stage="open"]) .resume-panel-0 {
+  transform: rotateX(-179deg) translateZ(-1px);
+}
+.resume-paper:not([data-stage="open"]) .resume-panel-2 {
+  transform: rotateX(177deg);
+}
+/* unfold top first, then bottom; fold back in the reverse order */
+.resume-paper[data-stage="open"] .resume-panel-0 {
+  transition-delay: 0s;
+}
+.resume-paper[data-stage="open"] .resume-panel-2 {
+  transition-delay: 0.3s;
+}
+.resume-paper[data-stage="closing"] .resume-panel-0 {
+  transition-delay: 0.22s;
+}
+.resume-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background-color: #fffdf8;
+  background-size: 100% 300%;
+  background-repeat: no-repeat;
+}
+.resume-back {
+  transform: rotateX(180deg);
+  background: linear-gradient(180deg, #f1ebe0, #ebe4d7);
+}
+/* paper catches less light while it is turned away; creases stay faintly */
+.resume-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  backface-visibility: hidden;
+  background: linear-gradient(180deg, rgb(60 45 30 / 0.28), rgb(60 45 30 / 0.05));
+  opacity: 1;
+  transition: opacity 0.62s ease;
+}
+.resume-panel-2 .resume-shade {
+  background: linear-gradient(0deg, rgb(60 45 30 / 0.28), rgb(60 45 30 / 0.05));
+}
+.resume-paper[data-stage="open"] .resume-shade {
+  opacity: 0;
+}
+.resume-paper[data-stage="open"] .resume-panel-2 .resume-shade {
+  transition-delay: 0.3s;
+}
+.resume-panel-1::before,
+.resume-panel-1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  z-index: 2;
+  pointer-events: none;
+}
+.resume-panel-1::before {
+  top: 0;
+  background: linear-gradient(180deg, rgb(60 45 30 / 0.09), transparent);
+}
+.resume-panel-1::after {
+  bottom: 0;
+  background: linear-gradient(0deg, rgb(60 45 30 / 0.09), transparent);
+}
+.resume-paper[data-stage="open"] {
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.55);
+}
+.resume-actions {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.resume-dialog[data-stage="open"] .resume-actions {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.85s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .resume-paper,
+  .resume-panel,
+  .resume-shade,
+  .resume-actions {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ───────── featured project cards (components/FeaturedCard.tsx) ─────────
+   A card is 868 × 400 units (--u) and scales with its width. Every screen and sticker carries a
+   rest pose (…0) and a hover pose (…1); the wash is an animated gradient via registered properties. */
+@property --fc-a {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@property --fc-b {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 50%;
+}
+@property --fc-c1 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #fffefb;
+}
+@property --fc-c2 {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #fffefb;
+}
+.fc-wrap {
+  container-type: inline-size;
+}
+.fc {
+  --u: calc(100cqw / 868);
+  --ease: cubic-bezier(0.44, 0, 0.56, 1);
+  --dur: 0.6s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 868 / 400;
+  border-radius: 24px;
+  overflow: clip;
+  background-color: #fffefb;
+  background-image: linear-gradient(#fffefb var(--fc-a), var(--fc-c1) var(--fc-b), var(--fc-c2) 100%);
+  box-shadow:
+    0 0.6px 0.6px -1.25px rgb(0 0 0 / 0.18),
+    0 2.3px 2.3px -2.5px rgb(0 0 0 / 0.16),
+    0 10px 10px -3.75px rgb(0 0 0 / 0.06);
+  transition:
+    --fc-a var(--dur) var(--ease),
+    --fc-b var(--dur) var(--ease),
+    --fc-c1 var(--dur) var(--ease),
+    --fc-c2 var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+  outline-offset: 4px;
+}
+.fc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  border: 1px solid rgb(12 19 27 / 0.1);
+  pointer-events: none;
+}
+.fc-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, calc(12 * var(--u)), 12px);
+  padding: calc(32 * var(--u)) 20px 0;
+  text-align: center;
+}
+.fc-title {
+  font-size: clamp(17px, calc(22 * var(--u)), 22px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.fc-blurb {
+  max-width: 62ch;
+  font-size: clamp(14px, calc(16 * var(--u)), 16px);
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.fc-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.fc-pill {
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: clamp(12px, calc(14 * var(--u)), 14px);
+  line-height: 1.6;
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px rgb(11 19 27 / 0.3);
+}
+.fc-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fc-layer {
+  position: absolute;
+  inset: 0;
+}
+.fc-shot {
+  position: absolute;
+  top: calc(var(--t0) * var(--u));
+  left: calc(var(--l0) * var(--u));
+  width: calc(var(--w0) * var(--u));
+  max-width: none;
+  border-radius: calc(8 * var(--u));
+  transform: rotate(var(--r0));
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.08),
+    0 calc(14 * var(--u)) calc(30 * var(--u)) calc(-12 * var(--u)) rgb(20 14 30 / 0.35);
+  transition:
+    top var(--dur) var(--ease),
+    left var(--dur) var(--ease),
+    width var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+.fc-sticker {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--x0) * var(--u));
+  top: calc(var(--y0) * var(--u));
+  font-size: calc(16 * var(--u));
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(var(--r0)) scale(var(--s0));
+  transition:
+    left var(--dur) var(--ease),
+    top var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    opacity var(--dur) var(--ease);
+}
+
+/* the hover state; also the resting state wherever there is no hover */
+.fc:hover,
+.fc:focus-visible {
+  --fc-a: 29%;
+  --fc-b: 64.56%;
+  --fc-c1: var(--wash-1);
+  --fc-c2: var(--wash-2);
+  box-shadow:
+    inset 0.3px 0.3px 0.4px -1.25px rgb(0 1 71 / 0.18),
+    inset 1.1px 1.1px 1.6px -2.5px rgb(0 1 71 / 0.16),
+    inset 5px 5px 7px -3.75px rgb(0 1 71 / 0.06),
+    0 0.6px 0.6px -1.25px rgb(0 0 0 / 0.18),
+    0 2.3px 2.3px -2.5px rgb(0 0 0 / 0.16),
+    0 10px 10px -3.75px rgb(0 0 0 / 0.06);
+}
+.fc:hover .fc-shot,
+.fc:focus-visible .fc-shot {
+  top: calc(var(--t1) * var(--u));
+  left: calc(var(--l1) * var(--u));
+  width: calc(var(--w1) * var(--u));
+  transform: rotate(var(--r1));
+}
+.fc:hover .fc-sticker,
+.fc:focus-visible .fc-sticker {
+  left: calc(var(--x1) * var(--u));
+  top: calc(var(--y1) * var(--u));
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--r1)) scale(var(--s1));
+}
+@media (hover: none) {
+  .fc {
+    --fc-a: 29%;
+    --fc-b: 64.56%;
+    --fc-c1: var(--wash-1);
+    --fc-c2: var(--wash-2);
+  }
+  .fc .fc-shot {
+    top: calc(var(--t1) * var(--u));
+    left: calc(var(--l1) * var(--u));
+    width: calc(var(--w1) * var(--u));
+    transform: rotate(var(--r1));
+  }
+  .fc .fc-sticker {
+    left: calc(var(--x1) * var(--u));
+    top: calc(var(--y1) * var(--u));
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--r1)) scale(var(--s1));
+  }
+}
+/* phones: the text takes the room it needs, the screens sit below it, and stickers grow a little */
+@container (max-width: 620px) {
+  .fc {
+    aspect-ratio: auto;
+    --fc-a: 22%;
+    --fc-b: 60%;
+    --fc-c1: var(--wash-1);
+    --fc-c2: var(--wash-2);
+  }
+  .fc-text {
+    padding-top: 22px;
+  }
+  .fc-stage {
+    position: relative;
+    inset: auto;
+    margin-top: 14px;
+    height: calc(300 * var(--u));
+  }
+  .fc-layer {
+    inset: auto;
+    left: 0;
+    right: 0;
+    top: calc(-130 * var(--u));
+    height: calc(400 * var(--u));
+  }
+  .fc .fc-shot {
+    top: calc(var(--t1) * var(--u));
+    left: calc(var(--l1) * var(--u));
+    width: calc(var(--w1) * var(--u));
+    transform: rotate(var(--r1));
+    transition: none;
+  }
+  .fc .fc-sticker {
+    left: calc(var(--x1) * var(--u));
+    top: calc(var(--y1) * var(--u) + 10 * var(--u));
+    opacity: 1;
+    font-size: calc(20 * var(--u));
+    transform: translate(-50%, -50%) rotate(var(--r1)) scale(var(--s1));
+    transition: none;
+  }
+  .fc .fc-no-phone {
+    display: none;
+  }
+}
+
+/* stickers: die-cut, a white edge and a soft drop */
+.stk {
+  --edge: 0.32em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 var(--edge) #fff,
+    0.3em 0.5em 1.1em calc(var(--edge) * 0.4) rgb(20 14 30 / 0.25);
+}
+.stk-accent {
+  color: var(--wash-1);
+}
+.stk-logo {
+  border-radius: 0.45em;
+  background: #141414;
+  padding: 0.3em 0.55em;
+  font-size: 1.75em;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: #fff;
+}
+.stk-logo.font-mono {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.stk-note {
+  display: block;
+  border-radius: 0.6em;
+  background-color: #141414;
+  background-image: radial-gradient(rgb(255 255 255 / 0.22) 0.06em, transparent 0.07em);
+  background-size: 0.7em 0.7em;
+  padding: 0.7em 1em;
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: #fff;
+}
+.stk-icon {
+  justify-content: center;
+  width: 3.9em;
+  height: 3.9em;
+  border-radius: 50%;
+  background: var(--wash-2);
+  color: #fff;
+}
+.stk-icon svg {
+  width: 2.1em;
+  height: 2.1em;
+}
+.stk-badge {
+  gap: 0.5em;
+  border-radius: 0.7em;
+  background: #fffdf8;
+  font-size: 0.85em;
+  padding: 0.6em 0.95em 0.6em 0.7em;
+  color: var(--ink);
+}
+.stk-badge-icon {
+  width: 2.2em;
+  height: 2.2em;
+  color: var(--wash-2);
+}
+.stk-badge-text {
+  font-size: 1.3em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.stk-badge-sub {
+  margin-top: 0.3em;
+  font-size: 0.72em;
+  color: var(--ink-3);
+}
+.stk-warn {
+  background: #fbf1dc;
+  color: #6b4700;
+}
+.stk-warn .stk-badge-icon {
+  color: #b07800;
+}
+
+/* the "View project" cursor (components/Cursor.tsx) */
+.cursor-bubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 90;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+.cursor-bubble.is-on {
+  opacity: 1;
+}
+.cursor-arrow {
+  width: 20px;
+  height: 20px;
+}
+.cursor-label {
+  position: absolute;
+  top: 20px;
+  left: 18px;
+  white-space: nowrap;
+  border-radius: 2px 22px 22px 22px;
+  border: 2px solid #000;
+  background: #2a2a2c;
+  padding: 7px 18px 7px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+  color: #fff;
+  box-shadow: 4px 4px 10px rgb(70 70 70 / 0.16);
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.cursor-bubble.is-on .cursor-label {
+  transform: scale(1);
+}
+html.cursor-custom,
+html.cursor-custom * {
+  cursor: none !important;
+}
+
+/* ───────── text reveals (components/motion.tsx) ───────── */
+.split-word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.split-word > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc,
+  .fc-shot,
+  .fc-sticker,
+  .cursor-label {
+    transition-duration: 0.001ms;
+  }
+}
+
+/* ───────── typing (components/motion.tsx TypeText) ───────── */
+.type-ghost {
+  opacity: 0;
+}
+.type-caret {
+  display: inline-block;
+  width: 0;
+  height: 1em;
+  margin-right: -0.06em;
+  vertical-align: -0.12em;
+  box-shadow: 0.06em 0 0 0 var(--lily);
+  animation: type-blink 1s steps(1) infinite;
+}
+@keyframes type-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.type-link {
+  pointer-events: auto;
+  color: var(--lily-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease;
+}
+.type-link:hover {
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .type-caret {
+    display: none;
+  }
+}

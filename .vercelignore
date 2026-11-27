@@ -1,0 +1,9 @@
+# Only the app goes to Vercel. Source material (client documents, recordings) stays local.
+raw/
+brag-output/
+.impeccable/
+scripts/
+.next/
+.next-claude/
+node_modules/
+tsconfig.tsbuildinfo

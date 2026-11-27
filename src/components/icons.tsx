@@ -1,0 +1,167 @@
+/* Heroicons (heroicons.com), by name, so data files can ask for an icon with a plain string.
+   Case studies use the 24px outline set at stroke 1.5; stickers use the solid set. */
+import {
+  ArchiveBoxIcon,
+  ArrowDownTrayIcon,
+  ArrowPathIcon,
+  ArrowTopRightOnSquareIcon,
+  ArrowUpTrayIcon,
+  ArrowUturnLeftIcon,
+  ArrowsRightLeftIcon,
+  BeakerIcon,
+  BoltIcon,
+  BookOpenIcon,
+  CalendarDaysIcon,
+  ChartBarIcon,
+  ChatBubbleLeftRightIcon,
+  CheckCircleIcon,
+  ClockIcon,
+  CodeBracketIcon,
+  CubeIcon,
+  CubeTransparentIcon,
+  DocumentTextIcon,
+  ExclamationTriangleIcon,
+  EyeIcon,
+  FlagIcon,
+  GlobeAltIcon,
+  HeartIcon,
+  KeyIcon,
+  LightBulbIcon,
+  LockClosedIcon,
+  MagnifyingGlassIcon,
+  MapIcon,
+  MapPinIcon,
+  PencilSquareIcon,
+  PhotoIcon,
+  PlayIcon,
+  PlusCircleIcon,
+  QrCodeIcon,
+  RocketLaunchIcon,
+  ScaleIcon,
+  ServerStackIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  StarIcon,
+  TableCellsIcon,
+  UserCircleIcon,
+  UserGroupIcon,
+  UserIcon,
+  UsersIcon,
+  ViewfinderCircleIcon,
+  WalletIcon,
+  WrenchScrewdriverIcon,
+  XCircleIcon,
+} from "@heroicons/react/24/outline";
+import {
+  ArchiveBoxIcon as SArchiveBoxIcon,
+  BeakerIcon as SBeakerIcon,
+  BoltIcon as SBoltIcon,
+  BuildingLibraryIcon as SBuildingLibraryIcon,
+  BuildingOffice2Icon as SBuildingOffice2Icon,
+  ChatBubbleLeftRightIcon as SChatBubbleLeftRightIcon,
+  CheckBadgeIcon as SCheckBadgeIcon,
+  ClockIcon as SClockIcon,
+  FireIcon as SFireIcon,
+  MapIcon as SMapIcon,
+  MapPinIcon as SMapPinIcon,
+  QrCodeIcon as SQrCodeIcon,
+  ShieldCheckIcon as SShieldCheckIcon,
+  SparklesIcon as SSparklesIcon,
+  TrophyIcon as STrophyIcon,
+} from "@heroicons/react/24/solid";
+import type { ComponentType, SVGProps } from "react";
+
+type HeroIcon = ComponentType<SVGProps<SVGSVGElement> & { title?: string }>;
+
+const outline = {
+  // case-study sections
+  tldr: BoltIcon,
+  background: BookOpenIcon,
+  problem: ExclamationTriangleIcon,
+  process: PencilSquareIcon,
+  product: CubeIcon,
+  impact: ChartBarIcon,
+  reflections: LightBulbIcon,
+  // facts
+  role: UserCircleIcon,
+  timeline: CalendarDaysIcon,
+  team: UserGroupIcon,
+  tools: WrenchScrewdriverIcon,
+  // general
+  user: UserIcon,
+  users: UsersIcon,
+  check: CheckCircleIcon,
+  x: XCircleIcon,
+  plus: PlusCircleIcon,
+  refresh: ArrowPathIcon,
+  warn: ExclamationTriangleIcon,
+  heart: HeartIcon,
+  bulb: LightBulbIcon,
+  flag: FlagIcon,
+  star: StarIcon,
+  sparkles: SparklesIcon,
+  eye: EyeIcon,
+  bolt: BoltIcon,
+  clock: ClockIcon,
+  wallet: WalletIcon,
+  shield: ShieldCheckIcon,
+  lock: LockClosedIcon,
+  key: KeyIcon,
+  qr: QrCodeIcon,
+  scan: ViewfinderCircleIcon,
+  map: MapIcon,
+  mapPin: MapPinIcon,
+  doc: DocumentTextIcon,
+  table: TableCellsIcon,
+  chart: ChartBarIcon,
+  arrowsIn: ArrowDownTrayIcon,
+  arrowsOut: ArrowUpTrayIcon,
+  history: ClockIcon,
+  search: MagnifyingGlassIcon,
+  beaker: BeakerIcon,
+  archive: ArchiveBoxIcon,
+  dice: CubeTransparentIcon,
+  replay: ArrowUturnLeftIcon,
+  scale: ScaleIcon,
+  code: CodeBracketIcon,
+  swap: ArrowsRightLeftIcon,
+  globe: GlobeAltIcon,
+  photo: PhotoIcon,
+  chat: ChatBubbleLeftRightIcon,
+  rocket: RocketLaunchIcon,
+  server: ServerStackIcon,
+  play: PlayIcon,
+  link: ArrowTopRightOnSquareIcon,
+} satisfies Record<string, HeroIcon>;
+
+const solid = {
+  fire: SFireIcon,
+  trophy: STrophyIcon,
+  bolt: SBoltIcon,
+  map: SMapIcon,
+  mapPin: SMapPinIcon,
+  building: SBuildingLibraryIcon,
+  office: SBuildingOffice2Icon,
+  chat: SChatBubbleLeftRightIcon,
+  checkBadge: SCheckBadgeIcon,
+  shield: SShieldCheckIcon,
+  qr: SQrCodeIcon,
+  sparkles: SSparklesIcon,
+  beaker: SBeakerIcon,
+  clock: SClockIcon,
+  archive: SArchiveBoxIcon,
+} satisfies Record<string, HeroIcon>;
+
+export type IconName = keyof typeof outline;
+export type StickerIconName = keyof typeof solid;
+
+/** An outline heroicon at 1em, inheriting colour. */
+export function Icon({ name, className }: { name: IconName; className?: string }) {
+  const C = outline[name];
+  return <C aria-hidden strokeWidth={1.5} className={`inline-block h-[1em] w-[1em] shrink-0 ${className ?? ""}`} />;
+}
+
+export function SolidIcon({ name, className }: { name: StickerIconName; className?: string }) {
+  const C = solid[name];
+  return <C aria-hidden className={`inline-block h-[1em] w-[1em] shrink-0 ${className ?? ""}`} />;
+}

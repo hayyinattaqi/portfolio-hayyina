@@ -1,0 +1,370 @@
+/* IPAL GIS "Lapor Masalah" demo, after the Figma design. Corner bleed on a pink
+   pixel ground: the browser sits a gutter in from the top and left. */
+.ip {
+  & .ss-stage {
+    --cs-mark: #d4447a;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  svg {
+    flex: none;
+  }
+  .ss-button__icon svg {
+    width: var(--ss-button-icon);
+    height: var(--ss-button-icon);
+  }
+
+  .ip-window {
+    position: absolute;
+    left: 64px;
+    top: 64px;
+    width: 860px;
+    height: 600px;
+    box-shadow: var(--ss-shadow-hero);
+  }
+  & .ss-stage[data-layout="compact"] .ip-window {
+    left: 24px;
+    top: 24px;
+    width: 400px;
+    height: 400px;
+  }
+
+  /* the site header: emblem, office name, nav with a red underline on the current page */
+  .ip-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--ss-line);
+    background: var(--ss-surface);
+  }
+  .ip-emblem {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 45%, #c8312d 0 35%, #e2b23c 36% 62%, #8a6a1a 63%);
+  }
+  .ip-org {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+  .ip-nav {
+    display: flex;
+    gap: 18px;
+    margin-left: 56px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ss-text);
+  }
+  & .ss-stage[data-layout="compact"] .ip-nav {
+    margin-left: auto;
+    margin-right: 72px;
+  }
+  .ip-nav-on {
+    color: #c8312d;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ip-body {
+    display: flex;
+    height: calc(100% - 48px);
+    background: var(--ss-surface);
+  }
+
+  /* the map */
+  .ip-map {
+    position: relative;
+    flex: none;
+    width: 340px;
+    overflow: hidden;
+    border-right: 1px solid var(--ss-line);
+  }
+  .ip-map-art {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .ip-pin {
+    opacity: 0;
+    transform: translateY(-14px);
+    transform-box: fill-box;
+    transition:
+      opacity 0.25s ease,
+      transform 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .ip-pin[data-on="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .ip-hit {
+    position: absolute;
+    left: 142px;
+    top: 292px;
+    width: 16px;
+    height: 16px;
+  }
+  .ip-asset {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 180px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: var(--ss-surface);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.08);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .ip-asset[data-on="true"] {
+    opacity: 1;
+  }
+  .ip-asset-id {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+  .ip-asset-sub {
+    font-size: 11px;
+    color: var(--ss-text);
+  }
+  .ip-popup {
+    position: absolute;
+    left: 40px;
+    top: 156px;
+    width: 236px;
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: var(--ss-surface);
+    box-shadow: var(--ss-shadow-float);
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+    transform-origin: 50% 100%;
+    will-change: transform;
+    transition:
+      opacity 0.25s ease,
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .ip-popup[data-on="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .ip-popup-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    height: 32px;
+  }
+  .ip-popup-id {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+  .ip-popup-x {
+    width: 14px;
+    height: 14px;
+    color: var(--ss-icon);
+  }
+  .ip-popup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+  .ip-cap {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ss-text);
+  }
+  .ip-zoom {
+    position: absolute;
+    right: 12px;
+    bottom: 160px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ip-zoom span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--ss-surface);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.06);
+    color: var(--ss-icon);
+  }
+  .ip-zoom svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* the form */
+  .ip-form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 370px;
+    padding: 18px 24px;
+  }
+  & .ss-stage[data-layout="compact"] .ip-form {
+    gap: 8px;
+    max-width: 310px;
+    padding: 12px 16px;
+  }
+  & .ss-stage[data-layout="compact"] :is(.ip-head, .ip-form-title, .ip-photo, .ip-verify-label) {
+    display: none;
+  }
+  & .ss-stage[data-layout="compact"] .ip-split {
+    grid-template-columns: 1fr;
+  }
+  & .ss-stage[data-layout="compact"] .ip-body {
+    height: 100%;
+  }
+  .ip-form-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ss-text-strong);
+  }
+  .ip-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+  .ip-row,
+  .ip-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .ip-split {
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+  .ip-ro-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: #f1f3f5;
+    box-shadow: inset 0 0 0 1px var(--ss-line);
+    font-size: 12px;
+    color: var(--ss-text-faint);
+    transition: color 0.3s ease;
+  }
+  .ip-ro-box[data-filled="true"] {
+    color: var(--ss-text-strong);
+  }
+  .ip-ro-val {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ip-ro-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--ss-icon);
+  }
+  .ip-drop {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1.5px dashed #c9ccd1;
+  }
+  .ip-thumb {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #3a3f46, #6b7480);
+    color: #e5e7eb;
+    opacity: 0;
+    transform: scale(0.8);
+    transition:
+      opacity 0.3s ease,
+      transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  .ip-thumb[data-on="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .ip-thumb svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ip-drop-bar {
+    transition: opacity 0.25s ease;
+  }
+  .ip-drop-bar[data-on="true"] {
+    opacity: 0;
+  }
+  .ip-verify {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: #f1f3f5;
+  }
+  .ip-verify-q {
+    flex: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+  }
+  .ip-sum {
+    flex: 1;
+    min-width: 0;
+  }
+  .ip-verify-icon {
+    width: 14px;
+    height: 14px;
+    color: var(--ss-icon);
+  }
+  .ip-send {
+    align-self: stretch;
+    justify-content: center;
+  }
+  .ip-ticket {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .ip-ticket-id {
+    font-family: var(--ss-mono);
+    color: var(--ss-success-text);
+  }
+  .ip-again {
+    color: #2563eb;
+    font-weight: 600;
+  }
+}

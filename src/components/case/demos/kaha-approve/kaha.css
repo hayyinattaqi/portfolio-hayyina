@@ -1,0 +1,336 @@
+/* Kahasolusi CMS demo, after the Figma "Manajemen ..." pages. Corner bleed on a pink
+   pixel ground; the homepage testimonial card overlaps the table's quiet rows. */
+.kh {
+  & .ss-stage {
+    --cs-mark: #d4447a;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  svg {
+    flex: none;
+  }
+
+  .kh-window {
+    position: absolute;
+    left: 64px;
+    top: 64px;
+    width: 860px;
+    height: 600px;
+    box-shadow: var(--ss-shadow-hero);
+  }
+  & .ss-stage[data-layout="compact"] .kh-window {
+    left: 24px;
+    top: 24px;
+    width: 400px;
+    height: 300px;
+  }
+
+  .kh-body {
+    display: flex;
+    height: 100%;
+    background: #f7f8fa;
+  }
+
+  /* sidebar */
+  .kh-side {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    width: 190px;
+    padding: 14px 10px;
+    border-right: 1px solid var(--ss-line);
+    background: var(--ss-surface);
+  }
+  .kh-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 6px 12px;
+  }
+  .kh-logo-mark {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: #f05a28;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .kh-logo-word {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: #14233c;
+  }
+  .kh-logo-word small {
+    margin-top: 2px;
+    font-size: 6.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .kh-group {
+    margin: 10px 8px 4px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ss-text);
+  }
+  .kh-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--ss-text-strong);
+  }
+  .kh-nav svg {
+    width: 16px;
+    height: 16px;
+    color: var(--ss-icon);
+  }
+  .kh-nav[data-on] {
+    background: #c9dfe6;
+    color: #16607d;
+    font-weight: 600;
+  }
+  .kh-nav[data-on] svg {
+    color: #16607d;
+  }
+
+  /* page */
+  .kh-main {
+    flex: 1;
+    min-width: 0;
+    max-width: 518px;
+    padding: 20px 24px;
+  }
+  & .ss-stage[data-layout="compact"] .kh-main {
+    max-width: 322px;
+    padding: 16px;
+  }
+  .kh-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1f2a37;
+  }
+  .kh-sub {
+    margin: 4px 0 16px;
+    font-size: 12px;
+    color: var(--ss-text);
+  }
+  .kh-table {
+    padding-bottom: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--ss-surface);
+    box-shadow: 0 0 0 1px var(--ss-line);
+  }
+  .kh-table-title {
+    padding: 14px 16px 15px;
+    border-bottom: 1px solid var(--ss-line);
+    font-size: 14px;
+    color: #1f2a37;
+  }
+  .kh-tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.25fr) 76px 64px;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 16px;
+    border-top: 1px solid var(--ss-line);
+  }
+  & .ss-stage[data-layout="compact"] .kh-tr {
+    grid-template-columns: minmax(0, 1fr) 76px 52px;
+  }
+  .kh-th {
+    min-height: 30px;
+    border-top: 0;
+    background: #f9fafb;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ss-text);
+  }
+  .kh-client {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .kh-client-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .kh-client-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ss-text-strong);
+    white-space: nowrap;
+  }
+  .kh-client-role {
+    font-size: 11px;
+    color: var(--ss-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kh-quote {
+    font-size: 11px;
+    color: var(--ss-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .kh-pill {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+  .kh-pill[data-tone="ok"] {
+    background: #dcfce7;
+    color: #15803d;
+  }
+  .kh-pill[data-tone="wait"] {
+    background: #fef3c7;
+    color: #a16207;
+  }
+  .kh-acts {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .kh-act {
+    width: 16px;
+    height: 16px;
+    color: #2563eb;
+  }
+  .kh-act--del {
+    color: #dc2626;
+  }
+  .kh-approve,
+  .kh-approve-slot {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+  .kh-approve {
+    background: #dcfce7;
+    color: #15803d;
+    transition: opacity 0.25s ease;
+  }
+  .kh-approve[data-hover] {
+    background: #bbf7d0;
+  }
+  .kh-approve[data-gone="true"] {
+    opacity: 0;
+  }
+  .kh-approve svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* the homepage testimonial card: a teal quote tab on its corner */
+  .kh-site {
+    position: absolute;
+    z-index: 10;
+    left: 486px;
+    top: 318px;
+    width: 270px;
+    padding: 50px 20px 16px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: var(--ss-shadow-satellite);
+    opacity: 0;
+    transform: translateY(14px);
+    will-change: transform;
+    transition:
+      opacity 0.35s ease,
+      transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  & .ss-stage[data-layout="compact"] .kh-site {
+    left: 24px;
+    top: 312px;
+    width: 310px;
+  }
+  .kh-site[data-show="true"] {
+    opacity: 1;
+    transform: none;
+  }
+  .kh-site-tab {
+    position: absolute;
+    left: -4px;
+    top: -4px;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 8px 0 16px 0;
+    background: #16607d;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    padding-top: 10px;
+  }
+  .kh-site-quote {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #111827;
+  }
+  .kh-site-rule {
+    height: 1px;
+    margin: 12px 0;
+    background: var(--ss-line);
+  }
+  .kh-site-who {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .kh-toast {
+    position: absolute;
+    z-index: 12;
+    left: 84px;
+    top: 458px;
+  }
+  & .ss-stage[data-layout="compact"] .kh-toast {
+    left: 48px;
+    top: 268px;
+  }
+  .kh-toast svg {
+    width: 14px;
+    height: 14px;
+  }
+  .kh-undo {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #fff;
+  }
+}
